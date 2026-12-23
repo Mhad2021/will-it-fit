@@ -1,0 +1,18 @@
+// The site on Cloudflare: `npm run build && npx wrangler deploy`. Nothing has to be created first.
+// `npx wrangler secret put DESK_PIN` closes the dispatcher's desk to everyone without the PIN (server/app.ts).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "will-it-fit",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // The approval tokens of AI Connect sign with `node:crypto`.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // The files of the page are served without running the Worker.
+    "run_worker_first": ["/api", "/api/*", "/.well-known/ai-catalog.json"]
+  },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "MoversDesk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MoversDesk"] }]
+}

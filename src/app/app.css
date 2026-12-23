@@ -278,6 +278,8 @@ textarea {
   --aic-radius: 3px;
   --aic-inline-height: 100%;
   border: 0;
+  /* With `hidden`, a search in the page or a screen reader could scroll the heading out of the panel. */
+  overflow: clip;
   box-shadow: 0 18px 40px -18px #060d1a99;
 }
 

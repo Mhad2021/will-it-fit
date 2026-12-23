@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The truck, on its own</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background-color: #1F3F6E; font: 600 13px system-ui, sans-serif; }
+    /* A stand-in for the quilt the page draws. */
+    body { background-image:
+      repeating-linear-gradient(45deg, transparent 0 58px, #ffffff14 58px 59px, transparent 59px 60px),
+      repeating-linear-gradient(-45deg, transparent 0 58px, #ffffff14 58px 59px, transparent 59px 60px); }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    nav { position: fixed; left: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: 96vw; }
+    nav.hidden { display: none; }
+    button { font: inherit; padding: 5px 9px; border: 0; border-radius: 4px; background: #F6E7A8; color: #14233C; }
+    .panel { position: fixed; top: 0; bottom: 0; background: #F6E7A8; opacity: 0.92; display: none; }
+    .panels .panel { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="panel" style="left:0;width:390px"></div>
+  <div class="panel" style="right:0;width:350px"></div>
+  <nav id="buttons"></nav>
+  <script type="module" src="./scene.ts"></script>
+</body>
+</html>

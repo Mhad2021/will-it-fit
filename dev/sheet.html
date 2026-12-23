@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact sheet of every model</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1F3F6E; overflow: hidden; }
+    canvas { display: block; }
+    .names { position: absolute; inset: 0; font: 600 13px system-ui, sans-serif; color: #F4EFE4; pointer-events: none; }
+    .names span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-shadow: 0 1px 2px #0006; }
+  </style>
+</head>
+<body>
+  <canvas id="sheet"></canvas>
+  <div class="names" id="names"></div>
+  <script type="module" src="./sheet.ts"></script>
+</body>
+</html>
